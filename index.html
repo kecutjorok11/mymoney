@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e94360">
+
+    <title>MyMoney V2</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">M</div>
+                <div>
+                    <h1>MyMoney</h1>
+                    <p>Atur uang, atur masa depan ♡</p>
+                </div>
+            </div>
+
+            <button id="logoutBtn" class="logout-btn hidden">
+                Keluar
+            </button>
+        </header>
+
+        <!-- LOGIN -->
+        <section id="authSection" class="auth-section">
+
+            <div class="auth-decoration">♡</div>
+
+            <h2>Welcome Back!</h2>
+            <p>Kelola keuanganmu dengan lebih mudah.</p>
+
+            <form id="authForm">
+
+                <label>Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Masukkan email"
+                    required
+                >
+
+                <label>Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Masukkan password"
+                    minlength="6"
+                    required
+                >
+
+                <button type="submit" id="loginBtn" class="main-btn">
+                    Masuk
+                </button>
+
+                <button type="button" id="signupBtn" class="register-btn">
+                    Buat Akun Baru
+                </button>
+
+            </form>
+
+            <p id="authMessage" class="message"></p>
+
+        </section>
+
+        <!-- DASHBOARD -->
+        <main id="appSection" class="hidden">
+
+            <section class="welcome">
+                <div>
+                    <p>Halo, selamat datang! 👋</p>
+                    <h2>Keuangan Saya</h2>
+                </div>
+
+                <div id="today" class="today"></div>
+            </section>
+
+            <!-- SALDO -->
+            <section class="balance-card">
+
+                <div class="balance-top">
+                    <span>Total Saldo Tersedia</span>
+                    <span>♡</span>
+                </div>
+
+                <h2 id="balance">Rp0</h2>
+
+                <p>Saldo yang bisa kamu gunakan</p>
+
+            </section>
+
+            <!-- RINGKASAN -->
+            <section class="summary-grid">
+
+                <div class="summary-card">
+                    <div class="summary-icon income-icon">↗</div>
+                    <p>Pemasukan</p>
+                    <h3 id="income">Rp0</h3>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon expense-icon">↘</div>
+                    <p>Pengeluaran</p>
+                    <h3 id="expense">Rp0</h3>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon savings-icon">♡</div>
+                    <p>Tabungan</p>
+                    <h3 id="savings">Rp0</h3>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon total-icon">◎</div>
+                    <p>Total Uang</p>
+                    <h3 id="totalMoney">Rp0</h3>
+                </div>
+
+            </section>
+
+            <!-- FORM TRANSAKSI -->
+            <section class="panel">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Tambah Transaksi</h2>
+                        <p>Catat uang masuk dan keluar</p>
+                    </div>
+                    <span>＋</span>
+                </div>
+
+                <form id="transactionForm">
+
+                    <label>Jenis Transaksi</label>
+
+                    <select id="type" required>
+                        <option value="income">Pemasukan</option>
+                        <option value="expense">Pengeluaran</option>
+                        <option value="savings_deposit">Setor Tabungan</option>
+                        <option value="savings_withdrawal">Tarik Tabungan</option>
+                    </select>
+
+                    <label>Tanggal</label>
+                    <input type="date" id="transactionDate" required>
+
+                    <label>Nominal (Rupiah)</label>
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Contoh: 50000"
+                        min="1"
+                        step="1"
+                        required
+                    >
+
+                    <label>Kategori</label>
+
+                    <select id="category" required>
+                        <option value="Uang saku">Uang saku</option>
+                        <option value="Makan">Makan</option>
+                        <option value="Transportasi">Transportasi</option>
+                        <option value="Gym">Gym</option>
+                        <option value="Belanja">Belanja</option>
+                        <option value="Pendidikan">Pendidikan</option>
+                        <option value="Tabungan">Tabungan</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+
+                    <label>Keterangan</label>
+                    <input
+                        type="text"
+                        id="description"
+                        placeholder="Contoh: Uang saku bulanan"
+                        maxlength="150"
+                        required
+                    >
+
+                    <button type="submit" id="saveBtn" class="main-btn">
+                        Simpan Transaksi
+                    </button>
+
+                </form>
+
+                <p id="transactionMessage" class="message"></p>
+
+            </section>
+
+            <!-- RIWAYAT -->
+            <section class="panel">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Riwayat Transaksi</h2>
+                        <p>Semua aktivitas keuanganmu</p>
+                    </div>
+                    <span>♡</span>
+                </div>
+
+                <select id="monthFilter">
+                    <option value="all">Semua Bulan</option>
+                </select>
+
+                <div id="transactionList" class="transaction-list">
+                    Belum ada transaksi.
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <p>MyMoney V2 ♡</p>
+            <small>Manage your money, make your dreams happen.</small>
+        </footer>
+
+    </div>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
